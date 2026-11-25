@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='36' fill='none' stroke='%231e5246' stroke-width='12'/%3E%3Cpath d='M73 27 L53.5 53.5 L46.5 46.5 Z' fill='%23d48a1f'/%3E%3C/svg%3E">
+<title>NOS Designs</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="NOS Designs by Nossie, Alta Vorster: websites, online learning platforms and simple systems for South African small businesses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;700&family=Allura&display=swap">
+<style>
+/* Layout: a calm, open page; one evergreen band for the work; amber only where the compass needle points (calls to action, key words). */
+:root {
+  --paper: #f8faf8;
+  --card: #ffffff;
+  --ink: #17231f;
+  --ink-soft: #4b5a55;
+  --line: #dde6e1;
+  --green: #1e5246;
+  --green-soft: #e6efea;
+  --amber: #d48a1f;
+  --amber-text: #9a5f0c;
+  --on-amber: #1b1a17;
+  --band: #183f36;
+  --band-text: #f3f6f2;
+  --band-soft: #bccbc4;
+  --todo-bg: #fff3dc;
+  --todo-text: #6b4508;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --script: "Allura", "Brush Script MT", cursive;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #111a17; --card: #17221e; --ink: #eef3ef; --ink-soft: #aebdb6; --line: #2a3833;
+    --green: #7cc2ad; --green-soft: #1b2b26; --amber: #e9a23a; --amber-text: #f0b452; --on-amber: #1b1a17;
+    --band: #0c2621; --band-text: #eef3ef; --band-soft: #a9bdb5; --todo-bg: #3a2c12; --todo-text: #ffd796;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #111a17; --card: #17221e; --ink: #eef3ef; --ink-soft: #aebdb6; --line: #2a3833;
+  --green: #7cc2ad; --green-soft: #1b2b26; --amber: #e9a23a; --amber-text: #f0b452; --on-amber: #1b1a17;
+  --band: #0c2621; --band-text: #eef3ef; --band-soft: #a9bdb5; --todo-bg: #3a2c12; --todo-text: #ffd796;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: min(1080px, 100%); margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); line-height: 1.1; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+.eyebrow { font-family: var(--body); font-weight: 700; font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; color: var(--green); }
+
+/* Logo mark: the "o" is a compass. Ring = the business as it is; needle = the direction we take it. */
+.mark .ring { fill: none; stroke: var(--green); }
+.mark .tick { stroke: var(--green); stroke-linecap: round; }
+.mark .needle { fill: var(--amber); }
+.mark .tail { fill: var(--green); opacity: .35; }
+.mark .hub { fill: var(--paper); stroke: var(--green); }
+.word { font-family: var(--display); font-weight: 800; fill: var(--ink); letter-spacing: -.02em; }
+
+/* Top bar */
+.top { border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 10px; }
+.brand { display: flex; align-items: center; text-decoration: none; }
+.brand svg { height: 40px; width: auto; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 22px; border-radius: 12px; font-family: var(--body); font-weight: 700; text-decoration: none; border: 2px solid var(--green); background: var(--green); color: var(--paper); transition: transform .15s ease; }
+.btn:hover { transform: translateY(-1px); }
+.btn.ghost { background: transparent; color: var(--green); }
+.btn.amber { background: var(--amber); border-color: var(--amber); color: var(--on-amber); }
+.top .btn { min-height: 40px; padding: 0 16px; font-size: .92rem; }
+
+/* Hero */
+.hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; padding-block: 56px 64px; }
+.hero h1 { font-size: clamp(2.3rem, 5.6vw, 3.9rem); font-weight: 800; letter-spacing: -.02em; }
+.hero h1 em { font-style: normal; color: var(--amber-text); }
+.hero .lead { margin-top: 18px; max-width: 34em; color: var(--ink-soft); font-size: 1.1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.lockup { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 32px 24px 26px; display: grid; justify-items: center; gap: 10px; text-align: center; }
+.lockup svg { width: min(260px, 100%); height: auto; }
+.lockup .pillars { font-weight: 700; font-size: .78rem; letter-spacing: .22em; text-transform: uppercase; color: var(--ink-soft); }
+.lockup .promise { font-family: var(--display); font-weight: 600; font-size: 1.15rem; color: var(--green); }
+.lockup .promise span { color: var(--amber); padding: 0 .25em; }
+.lockup .by { font-family: var(--script); font-size: 1.9rem; line-height: 1; color: var(--ink); margin-top: 4px; }
+
+/* Values strip */
+.values { border-block: 1px solid var(--line); background: var(--green-soft); }
+.values .wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding-block: 28px; }
+.value { display: grid; gap: 4px; min-width: 0; }
+.value strong { font-family: var(--display); font-size: 1.1rem; }
+.value span { color: var(--ink-soft); font-size: .97rem; }
+
+/* Services */
+section.block { padding-block: 64px; }
+.block-head { display: grid; gap: 10px; max-width: 40em; margin-bottom: 32px; }
+.block-head h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; }
+.block-head p { color: var(--ink-soft); }
+.services { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--green); }
+.service { padding: 26px 24px 8px 0; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.service + .service { padding-left: 24px; border-left: 1px solid var(--line); }
+.service h3 { font-size: 1.35rem; font-weight: 800; }
+.service p, .service ul { color: var(--ink-soft); }
+.service ul { margin: 4px 0 0; padding-left: 1.1em; }
+
+/* Featured work band */
+.work { background: var(--band); color: var(--band-text); }
+.work .eyebrow { color: var(--amber); }
+.work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.work h3 { font-size: 2rem; font-weight: 800; }
+.work h3 small { display: block; font-family: var(--body); font-size: .95rem; font-weight: 500; color: var(--band-soft); margin-top: 6px; }
+.work-text { display: grid; gap: 16px; min-width: 0; }
+.work-text p { color: var(--band-soft); }
+.work .btn.ghost { color: var(--band-text); border-color: var(--band-text); }
+.feature-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid color-mix(in srgb, var(--band-text) 18%, transparent); }
+.feature-list li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid color-mix(in srgb, var(--band-text) 18%, transparent); }
+.feature-list svg { width: 18px; height: 18px; margin-top: 4px; }
+.feature-list svg path { fill: none; stroke: var(--amber); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.feature-list strong { color: var(--band-text); }
+.feature-list span { color: var(--band-soft); }
+
+/* Steps: a real sequence */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; counter-reset: step; }
+.steps li { counter-increment: step; display: grid; gap: 8px; align-content: start; padding-top: 16px; border-top: 2px solid var(--line); min-width: 0; }
+.steps li::before { content: "Step " counter(step); font-weight: 700; font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; color: var(--amber-text); }
+.steps h3 { font-size: 1.15rem; font-weight: 800; }
+.steps p { color: var(--ink-soft); font-size: .97rem; }
+
+/* About */
+.about { background: var(--card); border-block: 1px solid var(--line); }
+.about .wrap { display: grid; grid-template-columns: 240px 1fr; gap: 48px; align-items: start; }
+.about .sig { font-family: var(--script); font-size: 4rem; line-height: 1; color: var(--green); padding-top: 18px; }
+.about-text { display: grid; gap: 14px; max-width: 40em; min-width: 0; }
+.about-text h2 { font-size: clamp(1.7rem, 3.6vw, 2.3rem); font-weight: 800; }
+.about-text p { color: var(--ink-soft); }
+.about-text strong { color: var(--ink); }
+.meanings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 4px; }
+.meaning { padding: 14px 16px; border-radius: 14px; background: var(--green-soft); display: grid; gap: 2px; min-width: 0; }
+.meaning b { font-family: var(--display); color: var(--green); }
+.meaning span { color: var(--ink-soft); font-size: .93rem; line-height: 1.45; }
+.byline { font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: .82rem; color: var(--amber-text); }
+
+/* Contact */
+.contact .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding-block: 56px; align-items: start; }
+.contact h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; }
+.contact-intro { display: grid; gap: 14px; min-width: 0; }
+.contact-intro p { color: var(--ink-soft); }
+.contact-list { display: grid; gap: 14px; min-width: 0; }
+.contact-row { display: grid; gap: 4px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.contact-row .label { font-weight: 700; font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; color: var(--green); }
+.contact-row .value { font-size: 1.15rem; font-weight: 700; overflow-wrap: anywhere; }
+.contact-row .wa { margin-top: 10px; justify-self: start; }
+.email-link { color: var(--green); font-weight: 700; justify-self: start; }
+.todo { display: inline-block; background: var(--todo-bg); color: var(--todo-text); border: 1px dashed var(--amber); border-radius: 6px; padding: 0 8px; font-weight: 700; font-size: .95rem; }
+
+footer { border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-block: 22px; color: var(--ink-soft); font-size: .9rem; }
+
+@media (max-width: 860px) {
+  .hero .wrap, .work-grid, .contact .wrap { grid-template-columns: 1fr; }
+  .services, .values .wrap, .meanings { grid-template-columns: 1fr; }
+  .service, .service + .service { padding: 22px 0; border-left: 0; }
+  .service + .service { border-top: 1px solid var(--line); }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .about .wrap { grid-template-columns: 1fr; gap: 8px; }
+  .about .sig { padding-top: 0; }
+}
+@media (max-width: 480px) {
+  .steps { grid-template-columns: 1fr; }
+  .top .btn { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="compass" class="mark">
+      <circle class="ring" cx="50" cy="50" r="36" stroke-width="11"/>
+      <line class="tick" x1="50" y1="2" x2="50" y2="9" stroke-width="3"/>
+      <line class="tick" x1="98" y1="50" x2="91" y2="50" stroke-width="3"/>
+      <line class="tick" x1="50" y1="98" x2="50" y2="91" stroke-width="3"/>
+      <line class="tick" x1="2" y1="50" x2="9" y2="50" stroke-width="3"/>
+      <path class="tail" d="M32 68 L46.5 46.5 L53.5 53.5 Z"/>
+      <path class="needle" d="M73 27 L53.5 53.5 L46.5 46.5 Z"/>
+      <circle class="hub" cx="50" cy="50" r="4.5" stroke-width="2"/>
+    </g>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="NOS Designs home">
+      <svg viewBox="-2 0 208 100" role="img" aria-label="nos">
+        <text class="word" x="0" y="80" font-size="98">n</text>
+        <use href="#compass" transform="translate(62 12) scale(.8)"/>
+        <text class="word" x="150" y="80" font-size="98">s</text>
+      </svg>
+    </a>
+    <a class="btn amber" href="#contact">Get a free quote</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Websites · Learning platforms · Systems</p>
+        <h1>Let's make what you have <em>work better.</em></h1>
+        <p class="lead">You don't always need to start over. I look at what your business already has, from spreadsheets and paperwork to your website and know-how. We keep what works, fix what doesn't, and help you move forward with confidence.</p>
+        <div class="actions">
+          <a class="btn amber" href="#contact">Get a free quote</a>
+          <a class="btn ghost" href="#work">See my work</a>
+        </div>
+      </div>
+      <div class="lockup" role="img" aria-label="NOS logo. Systems, Solutions, Design. Simplify, Optimise, Accelerate. By Nossie, Alta Vorster.">
+        <svg viewBox="-2 0 208 100" aria-hidden="true">
+          <text class="word" x="0" y="80" font-size="98">n</text>
+          <use href="#compass" transform="translate(62 12) scale(.8)"/>
+          <text class="word" x="150" y="80" font-size="98">s</text>
+        </svg>
+        <p class="pillars">Systems · Solutions · Design</p>
+        <p class="promise">Simplify<span>·</span>Optimise<span>·</span>Accelerate</p>
+        <p class="by">by Nossie | Alta Vorster</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="values" aria-label="How I work">
+    <div class="wrap">
+      <div class="value"><strong>Care in the small things</strong><span>Every detail checked, because small mistakes cost real money.</span></div>
+      <div class="value"><strong>Someone you can trust</strong><span>Years of looking after people and the things they trust me with.</span></div>
+      <div class="value"><strong>The extra mile, every time</strong><span>I guide you step by step, at your pace, until it works for you.</span></div>
+    </div>
+  </section>
+
+  <section class="block" id="services">
+    <div class="wrap">
+      <div class="block-head">
+        <p class="eyebrow">What I build</p>
+        <h2>Three ways I can help</h2>
+        <p>Start small with a website, or let me help with the whole engine behind your business.</p>
+      </div>
+      <div class="services">
+        <div class="service">
+          <p class="eyebrow">Design</p>
+          <h3>Websites</h3>
+          <p>A clean, fast website that works on any phone and tells people what you do and how to reach you.</p>
+          <ul><li>Your own .co.za address</li><li>WhatsApp and contact buttons</li><li>Easy to find on Google</li></ul>
+        </div>
+        <div class="service">
+          <p class="eyebrow">Solutions</p>
+          <h3>Online learning platforms</h3>
+          <p>Turn what you teach into an online course people pay for, with logins, lessons and progress tracking.</p>
+          <ul><li>Learner, parent and coach pages</li><li>Card, Instant EFT and Capitec Pay</li><li>Monthly or once-off payments</li></ul>
+        </div>
+        <div class="service">
+          <p class="eyebrow">Systems</p>
+          <h3>Client systems and CRMs</h3>
+          <p>Simple systems that keep track of your clients, staff and tasks, and send the reminders for you.</p>
+          <ul><li>Client lists and follow-ups</li><li>Automatic welcome and reminder emails</li><li>Checklists that help your team feel ready</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block work" id="work">
+    <div class="wrap">
+      <div class="block-head">
+        <p class="eyebrow">Featured project</p>
+        <h2>From an idea on paper to a full learning platform</h2>
+      </div>
+      <div class="work-grid">
+        <div class="work-text">
+          <h3>K53 KISS<small>Learner's licence training for South African learners</small></h3>
+          <p>A driving coach had years of know-how and a simple way of teaching it. I turned it into a complete online platform where learners study, practise and pay, all in one place.</p>
+          <div class="actions"><a class="btn ghost" href="https://k53kiss.pages.dev" target="_blank" rel="noopener">Visit K53 KISS</a></div>
+        </div>
+        <ul class="feature-list">
+          <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4L15 4.5"/></svg><div><strong>Lessons, games and tests</strong><br><span>Road signs, road markings, rules of the road and vehicle controls.</span></div></li>
+          <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4L15 4.5"/></svg><div><strong>Logins for every role</strong><br><span>Learners, parents and the coach each see their own page.</span></div></li>
+          <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4L15 4.5"/></svg><div><strong>Local payments</strong><br><span>Card, Instant EFT and Capitec Pay, once-off or monthly.</span></div></li>
+          <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4L15 4.5"/></svg><div><strong>The coach's own voice</strong><br><span>Every lesson can be read aloud in the coach's voice.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="how">
+    <div class="wrap">
+      <div class="block-head">
+        <p class="eyebrow">How it works</p>
+        <h2>From first chat to launch, I walk with you</h2>
+      </div>
+      <ol class="steps">
+        <li><h3>Free 15-minute chat</h3><p>Tell me about your business and where you want it to go. I'll listen first.</p></li>
+        <li><h3>Plan and quote</h3><p>You get a simple plan and a fixed price, so there are no surprises.</p></li>
+        <li><h3>Build and check together</h3><p>I build it and you check each part. Nothing goes live until you're happy.</p></li>
+        <li><h3>Launch and care</h3><p>Your site goes live, and I'm still here for changes and questions afterwards.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block about" id="about">
+    <div class="wrap">
+      <p class="sig" aria-hidden="true">Nossie</p>
+      <div class="about-text">
+        <p class="eyebrow">Why NOS</p>
+        <h2>Hi, I'm Alta Vorster</h2>
+        <p>For many years my work has been about people and the details that matter to them. I treat the trust people give me with care, and I check the small things, because that is where mistakes hide. But what I love most is people: helping them see who they are, what they want to become, and how they can get there.</p>
+        <p>NOS started with <strong>Nossie</strong>, the nickname my family and friends call me. Then I found it means more:</p>
+        <div class="meanings">
+          <div class="meaning"><b>Nossie</b><span>The personal touch. You work with me, not a call centre.</span></div>
+          <div class="meaning"><b>New Old Stock</b><span>Something you've had for years that still has real value.</span></div>
+          <div class="meaning"><b>The NOS boost</b><span>The extra push that helps a good thing go further, faster.</span></div>
+        </div>
+        <p class="byline">by Nossie | Alta Vorster</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-intro">
+        <p class="eyebrow">Let's talk</p>
+        <h2>Ask for a free quote</h2>
+        <p>Send me a message with your business name and what you'd like. I'll reply within one working day.</p>
+      </div>
+      <div class="contact-list">
+        <div class="contact-row"><span class="label">WhatsApp</span><span class="value">073 149 1997</span><a class="btn amber wa" href="https://wa.me/27731491997?text=Hi%20Alta%2C%20I%20saw%20your%20NOS%20Designs%20page%20and%20would%20like%20a%20free%20quote." target="_blank" rel="noopener">Message me on WhatsApp</a></div>
+        <div class="contact-row"><span class="label">Email</span><span class="value">ajsevorster@gmail.com</span><a class="email-link" href="mailto:ajsevorster@gmail.com?subject=NOS%20Designs%20quote">Send me an email</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 NOS Designs · by Nossie | Alta Vorster</span>
+    <span>Simplify · Optimise · Accelerate</span>
+  </div>
+</footer>
+</body>
+</html>
